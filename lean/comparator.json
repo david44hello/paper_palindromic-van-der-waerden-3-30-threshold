@@ -1,0 +1,18 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "PalindromicVDW.Paper.lemma_2_1",
+    "PalindromicVDW.Paper.proposition_2_2",
+    "PalindromicVDW.Paper.section_1_thresholds_exist",
+    "PalindromicVDW.Paper.section_3_cnf_equivalence",
+    "PalindromicVDW.Paper.section_3_case_partition_sound",
+    "PalindromicVDW.Paper.theorem_1_1"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
