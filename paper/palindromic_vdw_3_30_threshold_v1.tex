@@ -1,0 +1,168 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\usepackage{xurl}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={The First Palindromic van der Waerden Threshold for Three Reds and Thirty Blues Equals 844},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[First Palindromic Threshold for Three Reds and Thirty Blues]{The First Palindromic van der Waerden Threshold for Three Reds and Thirty Blues Equals 844}
+\author{Dave Goel}
+\subjclass[2020]{Primary 05D10; Secondary 11B25}
+\keywords{palindromic van der Waerden numbers, arithmetic progressions, Ramsey theory, finite colorings}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25735301}{December 29, 2026, 09:05 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/FJGGR.DNVSW}{mathpreprints.org/FJGGR.DNVSW}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Ahmed, Kullmann and Snevily predicted the pair $(844,855)$ for palindromic red--blue colorings avoiding three equally spaced red positions and thirty equally spaced blue positions. We determine the first coordinate, $844$, by a computer-assisted exclusion at length $845$. The admissible odd lengths are exactly those through $843$, while all positive even lengths through $854$ are admissible. We give the published lower examples and the parity reduction. We specify the finite problem at length $845$ and report checks of full coverage and of all 939,854 final cases. We do not supply the proof files. Independent verification of the exclusion requires a new computation. The second coordinate remains open here.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/FJGGR.DNVSW}{mathpreprints.org/FJGGR.DNVSW} and \href{https://github.com/david44hello/paper_palindromic-van-der-waerden-3-30-threshold/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-29, 09:05 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25735301}{doi:10.5281/zenodo.25735301} (latest \href{https://doi.org/10.5281/zenodo.25735300}{25735300}) \textperiodcentered{} \href{https://github.com/david44hello/paper_palindromic-van-der-waerden-3-30-threshold/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_palindromic-van-der-waerden-3-30-threshold/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{A gap between two admissible lengths}
+Color the integers in $[n]=\{1,\ldots,n\}$ red or blue. Require that the color at $i$ equal the color at $n+1-i$. A coloring is \emph{admissible} if it obeys this reflection condition and contains neither a red three-term arithmetic progression nor a blue thirty-term arithmetic progression. Throughout, a progression of length $k$ has positions $a+jd$ for $0\le j<k$ with positive integers $a,d$ and $a+(k-1)d\le n$. Call a positive length admissible if it has an admissible coloring.
+
+It is possible to color $844$ positions and also $846$ positions, yet the computation reported here excludes $845$. Deleting a position from just one end can destroy reflection symmetry. Deleting both ends preserves it and keeps the parity of the length.
+
+Following Ahmed, Kullmann and Snevily~\cite[Definition~5.3]{AKS2014}, write the palindromic van der Waerden number $\operatorname{pdw}(2;3,30)$ as $(p,q)$. The first coordinate $p$ is the greatest nonnegative integer for which every positive length through $p$ is admissible. The second coordinate $q$ is the least positive integer for which every length from $q$ onward is inadmissible. These cutoffs exist by van der Waerden's theorem, since any monochromatic thirty-term progression already gives one of our forbidden patterns. The authors conjectured $(844,855)$ in~\cite[\S5.3 and Table~7]{AKS2014}. Their lower examples and parity argument are our starting point.
+
+\begin{theorem}[First coordinate, computer-assisted]\label{main}
+Given the checked exclusion at length $845$ reported in Section~\ref{check}, we have $p=844$. The admissible odd lengths are exactly the positive odd integers at most $843$. In the interval from $845$ through $855$, precisely $846,848,850,852,854$ are admissible. In particular $q$ is odd and at least $855$.
+\end{theorem}
+
+This settles the first coordinate in the conjectured row. We make no assertion of an exact value for the unrestricted van der Waerden number. Companion papers settle the two preceding rows $(3,28)$~\cite{Goel2026a} and $(3,29)$~\cite{Goel2026b}; those results concern different parameters and do not imply the length-$845$ exclusion reported here.
+
+\section{The lower examples and the reduction}
+\begin{lemma}[End deletion, {\cite[Lemma~5.1]{AKS2014}}]\label{delete}
+If $n\ge3$ is admissible, then $n-2$ is admissible.
+\end{lemma}
+\begin{proof}
+Restrict to the interval $[2,n-1]$ and subtract one from each index. The reflection on the original interval restricts to the reflection on the new interval. A forbidden progression in the shorter word would translate back to one of the same length and step in the original.
+\end{proof}
+
+\begin{proposition}\label{lower}
+Lengths $843$ and $854$ are admissible.
+\end{proposition}
+\begin{proof}
+Use the certificates in OKlibrary~\cite{OK30} for the lower bounds in~\cite[Table~7 and Appendix~A, Table~A.15]{AKS2014}. For length $n$, let $S_n$ be the list below. Color exactly the positions in
+\[
+ A_n=S_n\cup\{n+1-i:i\in S_n\}
+\]
+red, and color all other positions blue. In particular the odd center is blue.
+
+\noindent\textbf{Length 843.} The set $S_{843}$ is
+\begin{verbatim}
+ 30, 56, 57, 75, 85, 91, 92,115,123,134,144,149,
+159,160,178,192,201,230,236,247,249,260,266,275,
+295,308,333,347,352,363,366,382,392,394,395,411
+\end{verbatim}
+\noindent\textbf{Length 854.} The set $S_{854}$ is
+\begin{verbatim}
+ 30, 32, 35, 37, 45, 50, 67, 86,101,123,124,132,136,
+139,153,168,173,190,194,206,231,236,247,255,281,292,
+293,298,317,318,334,346,352,354,359,363,385,404,414
+\end{verbatim}
+
+Reflection holds by construction. The following finite checks give the remaining assertions. For each $k\in\{3,30\}$ and each $1\le a\le n$, visit the right endpoints $b=a+k-1,a+2(k-1),\ldots$ through $n$. Set $d=(b-a)/(k-1)$ and count how many of $a,a+d,\ldots,b$ belong to $A_n$. Record a violation if this count is three for $k=3$, or zero for $k=30$. Each progression occurs once, determined by its endpoints and $k$. The counts are
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$ & $|A_n|$ & Triples tested & Thirty-term sets tested & Violations in total\\
+\midrule
+843 & 72 & 177,241 & 11,832 & 0\\
+854 & 78 & 181,902 & 12,151 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} from the exclusion]
+By Proposition~\ref{lower} and Lemma~\ref{delete} (cf.~\cite[Corollaries~5.1.1 and~5.1.2]{AKS2014}), every positive odd length through $843$ and every positive even length through $854$ is admissible. In particular one can remove five positions from each end of the example at $854$ to reach $844$. Hence $p\ge844$. Excluding $845$ gives the reverse inequality. Any larger admissible odd length would descend to $845$, so the largest admissible length must be even and at least $854$. Its successor is $q$. This proves all the claims.
+\end{proof}
+
+In this setting the remaining assertion $q=855$ is equivalent to excluding $856$. Indeed $855$ is already excluded by parity, and exclusion of $856$ would propagate to all larger even lengths. Conversely $q=855$ would exclude $856$ by definition. This is the remaining test in the certification criterion of~\cite[Theorem~5.1]{AKS2014}.
+
+\section{The finite exclusion}\label{check}
+\subsection*{Exact Boolean problem}
+Use one Boolean variable $X_i$ per position in $[845]$, true for red. The formula $F$ is the conjunction of the following three groups of clauses:
+\begin{enumerate}
+\item For each $1\le i\le422$, with $j=846-i$, the clauses $(\neg X_i\vee X_j)$ and $(X_i\vee\neg X_j)$.
+\item For each three-term arithmetic progression $a,a+d,a+2d$ in $[845]$, the clause $\bigvee_{h=0}^{2}\neg X_{a+hd}$.
+\item For each thirty-term arithmetic progression $a,a+d,\ldots,a+29d$ in $[845]$, the clause $\bigvee_{h=0}^{29}X_{a+hd}$.
+\end{enumerate}
+The first group forces equality on each reflected pair. The other two exclude exactly the forbidden patterns. Thus $F$ has a satisfying assignment if and only if $845$ is admissible. If the center $423$ were red, every other reflected pair would be blue, since a red pair together with the center would form a red triple~\cite[\S6.1.3]{AKS2014}. The first thirty positions would then be blue. The formula leaves this implication to be derived and adds no center clause.
+
+For length $k$, put $D=\lfloor844/(k-1)\rfloor$. There are $845-(k-1)d$ starts at step $d$, hence $845D-(k-1)D(D+1)/2$ progression clauses. The three groups have $844$, $178{,}084$ and $11{,}890$ clauses respectively, for $190{,}818$ clauses in total.
+
+\subsection*{Computational check}
+We report a finite computation excluding every admissible coloring of length $845$. Each case specifies colors at some positions. If it specifies $b$ distinct positions, the other $845-b$ positions are free, giving exactly $2^{845-b}$ assignments. This count includes assignments that violate the formula.
+
+We checked that the cases covered all assignments. At every division of a case, each resulting case preserved the original conditions, any two resulting cases differed in the color they assigned to a position fixed in both, and their sizes summed to the size of the original case. Thus they partitioned that case. Starting from the full set of assignments, we checked the records for omissions and duplicates. A separate count confirmed coverage.
+
+For each of the $939{,}854$ final cases, a proof of contradiction passed two separately compiled builds of the same checker on the corresponding input. Both builds could share an error. An inconclusive attempt never counted as a contradiction. Any satisfying assignment would belong to one of these cases, contrary to its checked contradiction. This is the computational premise of Theorem~\ref{main}.
+
+All final cases were checked during the computation. We later rechecked the $483$ proofs we retained. That sample alone cannot establish the exclusion. The full proof files were too large to retain. We provide the mathematical specification and the lower examples. Independent verification of the exclusion requires a new computation.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{10}
+\bibitem{AKS2014}
+T.~Ahmed, O.~Kullmann, and H.~Snevily,
+\emph{On the van der Waerden numbers $w(2;3,t)$},
+Discrete Applied Mathematics \textbf{174} (2014), 27--51,
+\href{https://doi.org/10.1016/j.dam.2014.05.007}{doi:10.1016/j.dam.2014.05.007}
+\textperiodcentered{} preprint \url{https://arxiv.org/abs/1102.5433v4}
+
+\bibitem{Goel2026a}
+D.~Goel,
+\emph{The Palindromic van der Waerden Thresholds for $(3,28)$ Are $(728,743)$},
+Zenodo, 2026,
+\href{https://doi.org/10.5281/zenodo.25632089}{doi:10.5281/zenodo.25632089}
+
+\bibitem{Goel2026b}
+D.~Goel,
+\emph{The Palindromic van der Waerden Thresholds for $(3,29)$ Are $(810,821)$},
+Zenodo, 2026,
+\href{https://doi.org/10.5281/zenodo.25678734}{doi:10.5281/zenodo.25678734}
+
+\bibitem{OK30}
+O.~Kullmann, \emph{OKlibrary, palindromic certificates for three and thirty},
+file \texttt{30.hpp}, commit \texttt{90be435} (raw lines 214--217 for length 843 and 230--233 for length 854),
+\url{https://github.com/OKullmann/oklibrary/blob/90be435bdd490e381408b3a2fccb7656f92e95b6/Experimentation/Investigations/RamseyTheory/VanderWaerdenProblems/plans/3-k/30.hpp#L211-L234}
+
+\end{thebibliography}
+\end{document}
